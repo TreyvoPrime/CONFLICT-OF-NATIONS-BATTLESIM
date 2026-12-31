@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         int userArmySize = 0;
-        ArrayList<AbstractUnitClass> userArmyArrayList = new ArrayList<>();
+        ArrayList<String> userArmyArrayList = new ArrayList<>();
         int enemyArmySize = 0;
         String unitClassChosen = "";
         System.out.println("==THANK YOU FOR TRYING OUT THE CONFLICT OF NATIONS BATTLE SIMULATOR TO TEST YOUR UNITS IN BATTLE==");
@@ -23,7 +23,7 @@ public class Main {
             System.out.println("3. Support");
             unitClassChosen = input.next().toLowerCase().trim();;
             if (unitClassChosen.equals("1")) {
-                Soft soft = new Soft("Soft", 0, 0, 0);
+                Soft soft = new Soft("Soft", 0, 0, 0, userArmyArrayList, userArmySize);
                 soft.chooseUnit(input);
 
             }
