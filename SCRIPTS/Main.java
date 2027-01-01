@@ -21,6 +21,8 @@ public class Main {
             System.out.println("1. Soft");
             System.out.println("2. Hard");
             System.out.println("3. Support");
+            System.out.println("4. Exit");
+
             unitClassChosen = input.next().toLowerCase().trim();;
             if (unitClassChosen.equals("1")) {
                 Soft soft = new Soft("Soft", 0, 0, 0, userArmyArrayList, userArmySize);

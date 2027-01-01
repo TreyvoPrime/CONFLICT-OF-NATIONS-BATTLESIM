@@ -33,13 +33,24 @@ public class Soft extends  AbstractUnitClass {
             case "7" -> "INFANTRY VETERAN";
             default -> null;
         };
-        if (!choice.equals("7")) {
-            System.out.println("Amount of " + unitName + ": ");
-            unitAmount = input.nextInt();
+        int remaining = userArmySize - userArmyArrayList.size();
+        boolean addingUnits = true;
+        while (addingUnits) {
+            if (choice.equals("7")) {
+                unitAmount = 1;
+            } else {
+                System.out.println("Amount of " + unitName + " (space left: " + remaining + "): ");
+                unitAmount = input.nextInt();
+            }
 
-        }
-        for (int i = 0; i < unitAmount; i++) {
-            userArmyArrayList.add(unitName);
+            if (unitAmount > 0 && unitAmount <= remaining) {
+                for (int i = 0; i < unitAmount; i++) {
+                    userArmyArrayList.add(unitName);
+                }
+                addingUnits = false;
+            } else {
+                System.out.println("ARMY ENTERED TOO LARGE. Enter 1 to " + remaining + ".");
+            }
         }
         System.out.println("ARMY CURRENTLY CONSISTS OF: " + userArmyArrayList);
     }
